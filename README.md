@@ -2,8 +2,8 @@
 
 Language learning by memory: grammar and vocabulary. A board shows what you are
 expected to learn, you quiz yourself by filling it in, and what you get right
-shows as known. Content comes as pluggable language packs, starting with
-Ukrainian. Created by Diego Amicabile.
+shows as known. Content comes as pluggable language packs, including
+Ukrainian, Swedish and Japanese starter material. Created by Diego Amicabile.
 
 The last released milestone is [v0.7.0](https://github.com/diegoami/LangClick2027/releases/tag/v0.7.0)
 (2026-11-04). [CHANGELOG.md](CHANGELOG.md) records its exact commit and the merged
@@ -21,11 +21,13 @@ npx playwright install chromium  # once per machine: component tests run in it
 npm run dev
 ```
 
-Open <http://localhost:5193>. Progress is kept in your browser.
+Open <http://localhost:5193>, choose a target language, then select a lesson
+to open its board and start practising. Progress is kept in your browser.
 
 `npm run gates` runs the four quality gates (typecheck, tests, lint, build), and
-the pre-push hook runs them too. There is no CI: skip the hook for a single push
-with `git push --no-verify`.
+the local pre-push hook runs them too. On pushes to `main`, the
+[Pages workflow](.github/workflows/pages.yml) installs dependencies, runs
+`npm run build:pages`, and deploys the resulting site.
 
 ## Licence
 
