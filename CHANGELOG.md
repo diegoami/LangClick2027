@@ -9,7 +9,7 @@ Each release's entry is its release notes (`docs/RELEASES.md`).
   it, each in a new tab with the word, or the sentence with its answer filled in,
   already entered and stress marks removed: Forvo, Wiktionary, Google Translate,
   Microsoft Translator, Reverso Context and YouGlish for words; the three translators
-  for sentences. The Japanese pack adds OJAD and the Swedish pack adds Lexin. The menu
+  for sentences. The Swedish pack adds Lexin. The menu
   puts the site last chosen for a language first. Nothing is fetched or sent unless the
   learner picks a site. The site addresses were tested as built strings only; opening
   them in a real browser for uk, sv and ja is still to be tried.

@@ -76,10 +76,9 @@ describe('listenServices', () => {
 	});
 
 	it("adds a pack's own sites after the general ones", () => {
-		expect(ids(jaPack, 'word').at(-1)).toBe('ojad');
 		expect(ids(svPack, 'word').at(-1)).toBe('lexin');
-		expect(ids(ukPack, 'word')).not.toContain('ojad');
-		expect(ids(jaPack, 'sentence')).not.toContain('ojad');
+		expect(ids(ukPack, 'word')).not.toContain('lexin');
+		expect(ids(svPack, 'sentence')).not.toContain('lexin');
 	});
 
 	it('puts the site chosen last first, and ignores one that does not fit', () => {

@@ -51,12 +51,14 @@ describe('the listen menu', () => {
 		}
 	});
 
-	it('does not open the cell when pressed, and closes on Escape', async () => {
+	it('does not open the cell when pressed, and closes on Escape with focus back on it', async () => {
 		render(OverviewView, { pack: manifest, unit: daysUnit });
 		await userEvent.click(speakerOf('ponedilok')!);
 		expect(document.querySelector('.note')).toBeNull();
+		menuLinks()[0].focus();
 		await userEvent.keyboard('{Escape}');
 		expect(menuLinks()).toEqual([]);
+		expect(document.activeElement).toBe(speakerOf('ponedilok'));
 	});
 
 	it('offers a sentence only the sites that take sentences, filled in', async () => {

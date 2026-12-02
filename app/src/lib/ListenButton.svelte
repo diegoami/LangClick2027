@@ -14,6 +14,7 @@
 	let { pack, cell }: Props = $props();
 	let open = $state(false);
 	let root = $state<HTMLElement>();
+	let speaker = $state<HTMLElement>();
 
 	// Read again on each opening, so the last choice made anywhere comes first.
 	let openings = $state(0);
@@ -41,7 +42,11 @@
 		if (open && !root?.contains(event.target as Node)) open = false;
 	}}
 	onkeydown={(event) => {
-		if (open && event.key === 'Escape') open = false;
+		if (open && event.key === 'Escape') {
+			open = false;
+			// Focus goes back to the badge, so keyboard use carries on where it was.
+			if (root?.contains(document.activeElement)) speaker?.focus();
+		}
 	}}
 />
 
@@ -68,6 +73,7 @@
 			title={label}
 			aria-haspopup="true"
 			aria-expanded={open}
+			bind:this={speaker}
 			onclick={toggle}>🔊</button
 		>
 		{#if open}

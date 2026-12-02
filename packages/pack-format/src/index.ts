@@ -513,7 +513,7 @@ export function validateListen(
 	for (const service of services ?? []) {
 		const id = service.id;
 		if (!present(id) || !present(service.name))
-			report(`listen service "${id}" needs an id and name`);
+			report(`listen service "${id ?? service.name ?? ''}" needs an id and name`);
 		if (ids.has(id)) report(`listen service ${id} is listed twice`);
 		ids.add(id);
 		if (typeof service.url !== 'string' || !/^https:\/\/[^/{}]+\//.test(service.url)) {

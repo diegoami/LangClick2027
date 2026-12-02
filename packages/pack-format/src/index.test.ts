@@ -404,6 +404,11 @@ describe('validatePack: listen services', () => {
 		expect(withListen(bad)).toContain('listen service site: kinds must be some of word, sentence');
 	});
 
+	it('names a service with no id by its name', () => {
+		const nameless = { ...service, id: undefined } as unknown as ListenService;
+		expect(withListen(nameless)).toContain('listen service "Site" needs an id and name');
+	});
+
 	it('fails a service listed twice', () => {
 		expect(withListen(service, service)).toContain('listen service site is listed twice');
 	});

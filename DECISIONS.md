@@ -257,12 +257,18 @@ The first step of voices (#79) needs no audio files, keys or network calls from 
 code: a revealed word or sentence links to sites that pronounce it, opened in a new tab
 only when the learner chooses one. The open questions took their recommended answers:
 Microsoft Translator and YouGlish join Forvo, Wiktionary, Google Translate and Reverso
-Context; OJAD and Lexin go in the Japanese and Swedish packs, since a site for one
-language is pack data; the site last chosen per language comes first, kept in local
+Context; Lexin goes in the Swedish pack, since a site for one language is pack data; the site last chosen per language comes first, kept in local
 storage as the menu's one setting; and a site is never hidden for lacking an entry,
 because finding out would send the text away unasked. Yandex is left out for a
 Ukrainian course. The badge sits beside the cell's button, not in `CellFace`, because a
 button can't hold another.
+
+OJAD was left out at review (owner, 2026-12-02): its word search has recordings for verbs
+and adjectives only, and most of the Japanese starter words are nouns, while its sentence
+reader, Suzuki-kun, takes text only through a form. It can return with the pitch-accent
+work of #66. Reverso's address names the pair `<language>-english` whatever the language
+of explanation, because its slugs need full names and `{to}` is a code; a `{toName}`
+placeholder would lift that limit.
 
 ## Japanese begins with Irodori Starter (2026-11-04, #66)
 
