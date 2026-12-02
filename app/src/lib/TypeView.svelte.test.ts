@@ -163,7 +163,7 @@ describe('TypeView', () => {
 		start();
 		for (let i = 0; i < 3; i++) await answer(ANSWERS[activeId()!]);
 		const score = document.querySelector('.score')?.textContent ?? '';
-		expect(score).toContain('Typed right: 3 of 3');
+		expect(score).toContain('Typed right so far, in all rounds: 3 of 3');
 		expect(score).toContain('3 clean answers');
 		const link = [...document.querySelectorAll<HTMLAnchorElement>('.score a')].find((a) =>
 			a.href.includes('skill=produce')

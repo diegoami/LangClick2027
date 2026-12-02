@@ -59,6 +59,8 @@
 	let typed = $state('');
 	// What was typed into a cell and left unsubmitted, so the field always holds the
 	// active cell's own draft and moving between cells never grades one by another (#73).
+	// Plain, not $state: only event handlers read it, and `typed` is what is drawn. Make
+	// it $state before anything in the template reads it.
 	let drafts: Record<string, string> = {};
 	let chosen = $state<string>();
 	let lastNote = $state<{ cell: LocalCell; lead?: string }>();

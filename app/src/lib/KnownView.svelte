@@ -35,9 +35,9 @@
 
 {#if unit.typing}
 	<nav class="skill" aria-label={t('unit.known')}>
-		<a href={here} aria-current={skill === 'recognise' ? 'true' : undefined}>{t('unit.quiz')}</a>
+		<a href={here} aria-current={skill === 'recognise' ? 'true' : undefined}>{t('known.placed')}</a>
 		<a href="{here}?skill=produce" aria-current={skill === 'produce' ? 'true' : undefined}
-			>{t('unit.type')}</a
+			>{t('known.typed')}</a
 		>
 	</nav>
 {/if}
