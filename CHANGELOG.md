@@ -7,6 +7,12 @@ Each release's entry is its release notes (`docs/RELEASES.md`).
 - A shorter landing page selects the language to learn, explanation language and
   supported comparison, then opens only that language's lesson list. The last
   target is remembered, with a link to change language or settings.
+- Review asks a word that sits on two boards once per skill, and schedules it once;
+  the due count counts it once (#72).
+- In Type, what you type stays with the cell you typed it into; picking another cell
+  no longer grades it with your draft (#73).
+- After a Type round, the score says how many answers were typed right and that three
+  clean answers in a row make one known; its link opens what you earned by typing (#74).
 
 Last released milestone: [v0.7.0](https://github.com/diegoami/LangClick2027/releases/tag/v0.7.0),
 2026-11-04, commit `b93896c60ff747c645f7a4f56584abce58bd8d80`.

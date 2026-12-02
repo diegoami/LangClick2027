@@ -15,7 +15,11 @@
 			? [{ label: t('unit.type'), href: resolve('/unit/[pack]/[unit]/type', params) }]
 			: [])
 	]);
-	const typing = $derived(page.url.pathname === resolve('/unit/[pack]/[unit]/type', params));
+	const typing = $derived(
+		page.url.pathname === resolve('/unit/[pack]/[unit]/type', params) ||
+			(page.url.pathname === resolve('/unit/[pack]/[unit]', params) &&
+				page.url.searchParams.get('skill') === 'produce')
+	);
 </script>
 
 <svelte:head>

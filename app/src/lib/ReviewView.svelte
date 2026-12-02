@@ -6,10 +6,8 @@
 	import { untrack } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { t } from './language.svelte';
-	import { dueCells } from './progress.svelte';
-	import { todayLocalDate } from './progressRepository';
+	import { reviewQueue } from './reviewQueue';
 	import QuizView from './QuizView.svelte';
-	import type { Skill } from './progressRepository';
 	import TypeView from './TypeView.svelte';
 
 	interface Props {
@@ -20,19 +18,9 @@
 	let { pack, units }: Props = $props();
 
 	// A form you learned to type is asked by typing, and one you learned on the tray by the
-	// tray: they are different knowledge, and each has its own due date.
-	const SKILLS: Skill[] = ['recognise', 'produce'];
-	const queue = untrack(() =>
-		units
-			.flatMap((unit) =>
-				SKILLS.map((skill) => ({
-					unit,
-					skill,
-					due: new Set(dueCells(pack.id, unit, todayLocalDate(), skill).map((cell) => cell.item))
-				}))
-			)
-			.filter(({ due }) => due.size > 0)
-	);
+	// tray: they are different knowledge, and each has its own due date. A word on two
+	// boards is asked once per skill (#72).
+	const queue = untrack(() => reviewQueue(pack.id, units));
 
 	let index = $state(0);
 	const current = $derived(queue[index]);

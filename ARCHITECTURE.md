@@ -29,6 +29,8 @@ Study, then exercises, then repetition. A lesson page (`routes/lesson`) links to
 to study and lets you mark it studied, which locks nothing. The boards come next.
 `ReviewView` then deals what is due across every started unit, one board at a time,
 using `QuizView`'s `only`: the due cells are asked and the rest stay visible.
+`reviewQueue.ts` builds that queue. A card belongs to an item, and one item can sit on
+several boards, so each due card is asked, and counted, once per skill.
 
 ## Languages
 
@@ -68,7 +70,8 @@ in through a snippet:
 
 - `OverviewView` shows every answer, and the unit's sources.
 - `KnownView` shows only what `progress.svelte.ts` says has been earned, more
-  strongly at each level.
+  strongly at each level. On a typing unit it shows either skill (`?skill=produce`
+  for typing), which is where a Type round's results lead.
 - `TypeView` asks one cell at a time for a typed answer, on units that set `typing`, and
   writes `produce` cards. `attemptTyped` in `packages/quiz-engine` decides what an answer means.
 - `QuizView` shows answers as they resolve, and owns the tray and the pointer. The
