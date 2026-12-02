@@ -251,6 +251,19 @@ merging the material with checks pending for their own reviewers. This permits
 merging the authored work; it does not certify content or create a milestone.
 The last released milestone stays explicit in CHANGELOG under Unreleased.
 
+## Listening opens outside sites first (2026-12-02, #80)
+
+The first step of voices (#79) needs no audio files, keys or network calls from our
+code: a revealed word or sentence links to sites that pronounce it, opened in a new tab
+only when the learner chooses one. The open questions took their recommended answers:
+Microsoft Translator and YouGlish join Forvo, Wiktionary, Google Translate and Reverso
+Context; OJAD and Lexin go in the Japanese and Swedish packs, since a site for one
+language is pack data; the site last chosen per language comes first, kept in local
+storage as the menu's one setting; and a site is never hidden for lacking an entry,
+because finding out would send the text away unasked. Yandex is left out for a
+Ukrainian course. The badge sits beside the cell's button, not in `CellFace`, because a
+button can't hold another.
+
 ## Japanese begins with Irodori Starter (2026-11-04, #66)
 
 The owner requested Japanese alongside continued Swedish material and instructed

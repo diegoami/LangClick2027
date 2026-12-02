@@ -40,6 +40,7 @@
 	"quiz.seeKnown": "Посмотреть, что изучено",
 	"cell.open": "пусто",
 	"cell.notEarned": "ещё не изучено",
+	"listen.label": "Послушать: {text}",
 	"note.cognates": "Родственные слова",
 	"note.falseFriend": "Ложный друг",
 	"note.kind.homograph": "пишется так же, но означает другое",

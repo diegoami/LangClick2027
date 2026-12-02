@@ -10,6 +10,7 @@
 	import Board from './Board.svelte';
 	import CellFace from './CellFace.svelte';
 	import CellNote from './CellNote.svelte';
+	import ListenButton from './ListenButton.svelte';
 	import { KNOWN_CLEAN_STREAK } from './difficulty';
 	import { t } from './language.svelte';
 	import { levelOf, unitStarted } from './progress.svelte';
@@ -47,6 +48,9 @@
 			showAnswer={earned(cell)}
 			level={levelOf(pack.id, cell)}
 		/>
+	{/snippet}
+	{#snippet corner(cell)}
+		{#if earned(cell)}<ListenButton {pack} {cell} />{/if}
 	{/snippet}
 </Board>
 

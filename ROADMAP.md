@@ -45,6 +45,11 @@ The landing page now selects the target language and explanation/comparison
 settings before opening that language's lesson list at `/learn/[pack]` ([#70](https://github.com/diegoami/LangClick2027/issues/70)).
 Lessons and review return to the current course; the chooser remembers the last target.
 
+A revealed answer's 🔊 menu opens outside sites that pronounce it
+([#80](https://github.com/diegoami/LangClick2027/issues/80)), the first step of voices
+([#79](https://github.com/diegoami/LangClick2027/issues/79)). The device voice and the
+learner's own speech come later.
+
 ## Milestones
 
 Japanese now has an initial six-lesson pack under [#66](https://github.com/diegoami/LangClick2027/issues/66), linking the Japan Foundation's Irodori Starter course. Eleven boards contain 158 cells: writing foundations, greetings, clarification, introductions, residence, numbers and age. Explanations and comparison are initially English; typing requires Japanese script, including listed kana/kanji alternatives. This supports the first four source lessons, not the whole eighteen-lesson course. Voiced/contracted kana tables, later themes and pitch-accent training remain to be added.

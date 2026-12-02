@@ -4,11 +4,19 @@
 	"scripts": ["Hira", "Kana", "Hani", "Zyyy"],
 	"licence": "CC-BY-SA-4.0",
 	"formatVersion": 3,
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"comparisons": ["en"],
 	"explanations": ["en"],
 	"overlays": ["en-en"],
 	"sections": ["sounds", "starter"],
+	"listen": [
+		{
+			"id": "ojad",
+			"name": "OJAD",
+			"url": "https://www.gavo.t.u-tokyo.ac.jp/ojad/search/index/word:{text}",
+			"kinds": ["word"]
+		}
+	],
 	"lessons": [
 		{
 			"id": "l01",

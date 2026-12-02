@@ -40,6 +40,7 @@
 	"quiz.seeKnown": "See what you know",
 	"cell.open": "open",
 	"cell.notEarned": "not earned yet",
+	"listen.label": "Listen: {text}",
 	"note.cognates": "Related words",
 	"note.falseFriend": "False friend",
 	"note.kind.homograph": "written the same, means something else",
