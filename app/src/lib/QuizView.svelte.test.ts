@@ -354,16 +354,33 @@ describe('review', () => {
 	});
 
 	it('walks the boards that have something due, then says it is done', async () => {
-		const other = { ...unit, id: 'other', title: 'Second board' };
+		const other = {
+			...unit,
+			id: 'other',
+			title: 'Second board',
+			cells: unit.cells.map((c) => ({ ...c, item: `${c.item}#other` }))
+		};
 		await recordAnswer(manifest.id, cell('acc.sg'), 'again');
+		await recordAnswer(manifest.id, { item: `${cell('acc.sg').item}#other` }, 'again');
 		render(ReviewView, { pack: manifest, units: [unit, other] });
 
-		// Both boards contain the item, since a word can recur across units.
 		expect(document.querySelector('h2')?.textContent).toBe(unit.title);
 		await place('кімнату', 'acc.sg');
 		await userEvent.click(document.querySelector<HTMLElement>('.score .action')!);
 		expect(document.querySelector('h2')?.textContent).toBe('Second board');
 		await place('кімнату', 'acc.sg');
+		await userEvent.click(document.querySelector<HTMLElement>('.score .action')!);
+		expect(document.querySelector('.done')?.textContent).toContain('All done');
+	});
+
+	it('asks a word on two boards once, and schedules it once (#72)', async () => {
+		const other = { ...unit, id: 'other', title: 'Second board' };
+		await recordAnswer(manifest.id, cell('acc.sg'), 'again');
+		render(ReviewView, { pack: manifest, units: [unit, other] });
+
+		expect(document.querySelector('h2')?.textContent).toBe(unit.title);
+		await place('кімнату', 'acc.sg');
+		expect(levelOf(manifest.id, cell('acc.sg'))).toBe(1);
 		await userEvent.click(document.querySelector<HTMLElement>('.score .action')!);
 		expect(document.querySelector('.done')?.textContent).toContain('All done');
 	});

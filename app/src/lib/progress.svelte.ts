@@ -47,9 +47,9 @@ export function unitKnown(packId: string, unit: LocalUnit, skill: Skill = 'recog
 	return knownCount(unitLevels(packId, unit, skill));
 }
 
-/** Whether the player has answered anything in this unit yet. */
-export function unitStarted(packId: string, unit: LocalUnit): boolean {
-	return unit.cells.some((cell) => cardsByPack[packId]?.[cardKey(cell.item, 'recognise')]);
+/** Whether the player has answered anything in this unit yet, in this skill. */
+export function unitStarted(packId: string, unit: LocalUnit, skill: Skill = 'recognise'): boolean {
+	return unit.cells.some((cell) => cardsByPack[packId]?.[cardKey(cell.item, skill)]);
 }
 
 /** What is due for review in this unit. An item never answered isn't due: it's new,

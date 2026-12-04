@@ -2,13 +2,20 @@
 	import { resolve } from '$app/paths';
 	import { explanationLanguage, languageName, t } from '$lib/language.svelte';
 	import type { LocalLesson } from '$lib/packs';
-	import { dueCount, isStudied, unitKnown } from '$lib/progress.svelte';
+	import { isStudied, unitKnown } from '$lib/progress.svelte';
+	import { dueTotal } from '$lib/reviewQueue';
 
 	let { data } = $props();
 
 	const pack = $derived(data.pack);
 	const lessons = $derived(data.lessons);
-	const dueTotal = $derived(lessons.reduce((sum, lesson) => sum + due(pack.id, lesson), 0));
+	// One count per due card, though its word may sit on several boards (#72).
+	const dueAll = $derived(
+		dueTotal(
+			pack.id,
+			lessons.flatMap((lesson) => lesson.units)
+		)
+	);
 
 	function known(packId: string, lesson: LocalLesson) {
 		return lesson.units.reduce((sum, unit) => sum + unitKnown(packId, unit), 0);
@@ -19,7 +26,7 @@
 	}
 
 	function due(packId: string, lesson: LocalLesson) {
-		return lesson.units.reduce((sum, unit) => sum + dueCount(packId, unit), 0);
+		return dueTotal(packId, lesson.units);
 	}
 </script>
 
@@ -31,9 +38,9 @@
 	<a class="back" href={resolve('/')}>← {t('settings.change')}</a>
 	<h1>{languageName(pack.language, explanationLanguage())}</h1>
 	<section>
-		{#if dueTotal > 0}
+		{#if dueAll > 0}
 			<a class="action review" href={resolve('/review/[pack]', { pack: pack.id })}
-				>{t('home.review', { count: dueTotal })}</a
+				>{t('home.review', { count: dueAll })}</a
 			>
 		{:else}
 			<p class="quiet">{t('home.nothingDue')}</p>

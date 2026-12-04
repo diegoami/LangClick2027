@@ -24,9 +24,9 @@
 	import CellFace from './CellFace.svelte';
 	import CellNote from './CellNote.svelte';
 	import ListenButton from './ListenButton.svelte';
-	import { refillHand } from './difficulty';
+	import { KNOWN_CLEAN_STREAK, refillHand } from './difficulty';
 	import { t } from './language.svelte';
-	import { recordAnswer, unitKnown } from './progress.svelte';
+	import { recordAnswer, unitKnown, unitLevels } from './progress.svelte';
 	import { forgetRound, rememberRound, roundInProgress, type RoundInProgress } from './quizRound';
 
 	interface Props {
@@ -58,6 +58,11 @@
 	let session = $state.raw<QuizSession>(start.session);
 	let order = $state.raw<string[]>(start.hand);
 	let typed = $state('');
+	// What was typed into a cell and left unsubmitted, so the field always holds the
+	// active cell's own draft and moving between cells never grades one by another (#73).
+	// Plain, not $state: only event handlers read it, and `typed` is what is drawn. Make
+	// it $state before anything in the template reads it.
+	let drafts: Record<string, string> = {};
 	let chosen = $state<string>();
 	let lastNote = $state<{ cell: LocalCell; lead?: string }>();
 	let keyboardOpen = $state(false);
@@ -122,6 +127,7 @@
 
 		session = result.session;
 		chosen = undefined;
+		delete drafts[cell.id];
 		if (result.outcome.kind === 'correct') {
 			void recordAnswer(pack.id, cell, 'good', 'produce');
 			lastNote = result.outcome.other ? { cell, lead: t('type.alsoRight') } : undefined;
@@ -129,7 +135,7 @@
 			void recordAnswer(pack.id, cell, 'again', 'produce');
 			lastNote = { cell, lead: t('type.wrong', { typed: answer }) };
 		}
-		typed = '';
+		typed = (activeId && drafts[activeId]) ?? '';
 
 		if (!only) {
 			if (isSessionComplete(session)) forgetRound(pack.id, roundId);
@@ -143,6 +149,7 @@
 		session = round.session;
 		order = round.hand;
 		chosen = undefined;
+		drafts = {};
 		lastNote = undefined;
 		typed = '';
 		void focusActive();
@@ -175,6 +182,10 @@
 	classOf={cellClass}
 	onpick={(cell) => {
 		if (pending.has(cell.id)) {
+			if (cell.id !== activeId) {
+				if (activeId) drafts[activeId] = typed;
+				typed = drafts[cell.id] ?? '';
+			}
 			chosen = cell.id;
 			void focusActive();
 		}
@@ -197,7 +208,12 @@
 		<h2>{t('quiz.complete')}</h2>
 		<p>
 			{t('quiz.rightFirst', { right: score.perfect, total: score.total })}
-			{t('type.typedNow', { known: unitKnown(pack.id, unit, 'produce'), total: unit.cells.length })}
+			{t('type.typedNow', {
+				earned: unitLevels(pack.id, unit, 'produce').filter((level) => level > 0).length,
+				known: unitKnown(pack.id, unit, 'produce'),
+				count: KNOWN_CLEAN_STREAK,
+				total: unit.cells.length
+			})}
 		</p>
 		<div class="actions">
 			{#if next}
@@ -206,8 +222,8 @@
 				<button type="button" class="action" onclick={playAgain}>{t('quiz.again')}</button>
 				<a
 					class="action quiet"
-					href={resolve('/unit/[pack]/[unit]', { pack: pack.id, unit: unit.id })}
-					>{t('quiz.seeKnown')}</a
+					href="{resolve('/unit/[pack]/[unit]', { pack: pack.id, unit: unit.id })}?skill=produce"
+					>{t('type.seeTyped')}</a
 				>
 			{/if}
 		</div>
