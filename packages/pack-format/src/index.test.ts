@@ -4,6 +4,8 @@ import {
 	checkTargets,
 	sentenceParts,
 	layerNames,
+	listenText,
+	listenUrl,
 	localizeUnit,
 	offeredFor,
 	validateChecks,
@@ -12,6 +14,7 @@ import {
 	type ContentCheck,
 	type Layer,
 	type Layers,
+	type ListenService,
 	type PackManifest,
 	type Unit
 } from './index.js';
@@ -311,6 +314,103 @@ describe('validatePack: the pack', () => {
 		const set = layers();
 		delete set['ru-en'];
 		expect(problems([table, grid], pack, set)).toContain('is listed but missing');
+	});
+});
+
+describe('listenText', () => {
+	it('drops the stress mark and composes the text', () => {
+		const text = listenText({ text: 'понеділок', display: 'понеді\u0301лок' }, STRESS);
+		expect(text).toBe('понеділок');
+		expect(text).toBe(text.normalize('NFC'));
+	});
+
+	it('fills a sentence with its answer', () => {
+		const cell = { text: 'сплю', display: 'сплю\u0301', sentence: 'Я ___ вночі.' };
+		expect(listenText(cell, STRESS)).toBe('Я сплю вночі.');
+	});
+
+	it('keeps an accent that belongs to a letter', () => {
+		expect(listenText({ text: 'ide\u0301' })).toBe('idé');
+		expect(listenText({ text: 'idé' })).toBe('idé');
+	});
+
+	it('removes any other display mark the pack declares', () => {
+		expect(listenText({ text: 'ab', display: 'a*b' }, '*')).toBe('ab');
+	});
+});
+
+describe('listenUrl', () => {
+	const values = {
+		text: 'Я сплю вночі.',
+		lang: 'uk',
+		langName: 'Ukrainian',
+		langname: 'ukrainian',
+		to: 'en'
+	};
+
+	it('fills and encodes every placeholder', () => {
+		expect(listenUrl('https://example.org/{langname}-{to}/{text}#{langName}', values)).toBe(
+			'https://example.org/ukrainian-en/%D0%AF%20%D1%81%D0%BF%D0%BB%D1%8E%20%D0%B2%D0%BD%D0%BE%D1%87%D1%96.#Ukrainian'
+		);
+	});
+
+	it('encodes characters that would end the address early', () => {
+		expect(listenUrl('https://example.org/?q={text}', { ...values, text: 'a&b#c?d/e' })).toBe(
+			'https://example.org/?q=a%26b%23c%3Fd%2Fe'
+		);
+	});
+
+	it('leaves an unknown placeholder alone', () => {
+		expect(listenUrl('https://example.org/{other}/{text}', values)).toContain('{other}');
+	});
+});
+
+describe('validatePack: listen services', () => {
+	const service: ListenService = {
+		id: 'site',
+		name: 'Site',
+		url: 'https://example.org/{lang}/{text}',
+		kinds: ['word']
+	};
+	const withListen = (...listen: ListenService[]) => problems([table, grid], { ...pack, listen });
+
+	it('passes a good service', () => {
+		expect(withListen(service)).toEqual([]);
+	});
+
+	it('fails an address that is not https', () => {
+		expect(withListen({ ...service, url: 'http://example.org/{text}' })).toContain(
+			'listen service site: address must be https'
+		);
+		expect(withListen({ ...service, url: 'javascript:{text}' })).toContain(
+			'listen service site: address must be https'
+		);
+	});
+
+	it('fails an unknown placeholder', () => {
+		expect(withListen({ ...service, url: 'https://example.org/{word}/{text}' })).toContain(
+			'listen service site: unknown placeholder {word}'
+		);
+	});
+
+	it('fails an address with no text', () => {
+		expect(withListen({ ...service, url: 'https://example.org/{lang}' })).toContain(
+			'listen service site: address has no {text}'
+		);
+	});
+
+	it('fails an unknown kind of text', () => {
+		const bad = { ...service, kinds: ['letter'] } as unknown as ListenService;
+		expect(withListen(bad)).toContain('listen service site: kinds must be some of word, sentence');
+	});
+
+	it('names a service with no id by its name', () => {
+		const nameless = { ...service, id: undefined } as unknown as ListenService;
+		expect(withListen(nameless)).toContain('listen service "Site" needs an id and name');
+	});
+
+	it('fails a service listed twice', () => {
+		expect(withListen(service, service)).toContain('listen service site is listed twice');
 	});
 });
 

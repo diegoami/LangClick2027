@@ -89,6 +89,16 @@ once by `progressRepository.ts`, keyed by pack, item and skill. The tray records
 `recognise` and the Type tab records `produce`; Review reads each skill's saved due dates.
 A round covers the whole unit.
 
+**Listen.** Board draws an optional `corner` snippet beside each cell's button, never
+inside it, since a button can't hold another. Every screen puts `ListenButton` there
+once the answer is showing. Its sites are address templates: the general ones in
+`app/src/lib/listen.ts`, and one language's own in that pack's `listen` list.
+`listenText` and `listenUrl` in `packages/pack-format` make the text and fill the
+template; the language's English name for Wiktionary and Reverso comes from
+`Intl.DisplayNames`, so no language is named in code. Opening a site is a plain link
+in a new tab. The site last chosen per language is the one setting it keeps
+(`langclick:listen:v1`).
+
 **The hand.** `difficulty.ts` holds its size: ten slips, however well the unit is known,
 because new material is what moves a learner forward. A `dealAll` unit offers them all.
 

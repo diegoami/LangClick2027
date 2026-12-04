@@ -14,7 +14,15 @@ export const REQUIRED_CHECKS = 2;
 export const STUDY_KINDS = ['video', 'reading', 'tasks', 'test', 'resources'] as const;
 export const FALSE_FRIEND_KINDS = ['homograph', 'lookalike', 'partial'] as const;
 
+export const LISTEN_KINDS = ['word', 'sentence'] as const;
+/** The placeholders a listen service's address may contain. `langName` is the target
+ * language's English name ("langname" the same in lower case), `to` the language the
+ * learner reads explanations in. */
+export const LISTEN_PLACEHOLDERS = ['text', 'lang', 'langName', 'langname', 'to'] as const;
+
 export type StudyKind = (typeof STUDY_KINDS)[number];
+export type ListenKind = (typeof LISTEN_KINDS)[number];
+export type ListenPlaceholder = (typeof LISTEN_PLACEHOLDERS)[number];
 export type FalseFriendKind = (typeof FALSE_FRIEND_KINDS)[number];
 
 export interface Source {
@@ -27,6 +35,18 @@ export interface StudyLink extends Source {
 	kind: StudyKind;
 	/** Shown only for these comparisons; for everyone if absent. */
 	compareWith?: string[];
+}
+
+/** An outside site that lets the learner hear a word or sentence. Opened in a new tab
+ * only when the learner chooses it; nothing is fetched otherwise. */
+export interface ListenService {
+	id: string;
+	/** Shown in the menu as it is: a site's name needs no translation. */
+	name: string;
+	/** https only, with `{text}` and any other `LISTEN_PLACEHOLDERS`. */
+	url: string;
+	/** The kinds of text it handles. */
+	kinds: ListenKind[];
 }
 
 export interface Lesson {
@@ -64,6 +84,8 @@ export interface PackManifest {
 	displayMarks?: string;
 	/** Rows of keys for an on-screen keyboard, for a learner whose own can't type this. */
 	keyboard?: string[];
+	/** Listen services for this language only, offered beside the app's general ones. */
+	listen?: ListenService[];
 }
 
 export type BoardLayout =
@@ -288,6 +310,28 @@ export function answerOf(
 	return unit.compareDisplay ? shownText(cell) : cell.text;
 }
 
+/** The text a listen service is given: the answer, or its sentence with the answer
+ * filled in, without stress marks or the pack's display marks, in NFC. */
+export function listenText(
+	cell: Pick<Cell, 'text' | 'display' | 'sentence'>,
+	marks?: string
+): string {
+	const answer = shownText(cell);
+	const [before, after] = cell.sentence ? sentenceParts(cell.sentence) : ['', ''];
+	// NFC first, so an accent that is part of a letter (as in a precomposed é) stays.
+	const plain = removeMarks(`${before}${answer}${after}`, marks).replaceAll('\u0301', '');
+	return plain.normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+
+/** A listen service's address with its placeholders filled in and encoded. */
+export function listenUrl(template: string, values: Record<ListenPlaceholder, string>): string {
+	return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
+		(LISTEN_PLACEHOLDERS as readonly string[]).includes(name)
+			? encodeURIComponent(values[name as ListenPlaceholder])
+			: whole
+	);
+}
+
 // ------------------------------------------------------------------------ validation
 
 export interface PackIssue {
@@ -460,6 +504,38 @@ function validateSources(sources: Source[] | undefined, where: string, issues: P
 	}
 }
 
+/** Everything wrong with a list of listen services, the app's or a pack's. */
+export function validateListen(
+	services: readonly ListenService[] | undefined,
+	report: (problem: string) => void
+): void {
+	const ids = new Set<string>();
+	for (const service of services ?? []) {
+		const id = service.id;
+		if (!present(id) || !present(service.name))
+			report(`listen service "${id ?? service.name ?? ''}" needs an id and name`);
+		if (ids.has(id)) report(`listen service ${id} is listed twice`);
+		ids.add(id);
+		if (typeof service.url !== 'string' || !/^https:\/\/[^/{}]+\//.test(service.url)) {
+			report(`listen service ${id}: address must be https`);
+		}
+		const names = [...(service.url ?? '').matchAll(/\{([^}]*)\}/g)].map((match) => match[1]);
+		for (const name of names) {
+			if (!(LISTEN_PLACEHOLDERS as readonly string[]).includes(name)) {
+				report(`listen service ${id}: unknown placeholder {${name}}`);
+			}
+		}
+		if (!names.includes('text')) report(`listen service ${id}: address has no {text}`);
+		if (
+			!Array.isArray(service.kinds) ||
+			!service.kinds.length ||
+			service.kinds.some((kind) => !LISTEN_KINDS.includes(kind))
+		) {
+			report(`listen service ${id}: kinds must be some of ${LISTEN_KINDS.join(', ')}`);
+		}
+	}
+}
+
 function validateManifest(pack: PackManifest, issues: PackIssue[]): void {
 	const report = (problem: string) => issues.push({ where: pack.id, problem });
 	for (const field of ['id', 'language', 'licence'] as const) {
@@ -477,6 +553,7 @@ function validateManifest(pack: PackManifest, issues: PackIssue[]): void {
 			report(`overlay ${overlay} is not <a comparison>-<an explanation>`);
 		}
 	}
+	validateListen(pack.listen, report);
 	for (const lesson of pack.lessons ?? []) {
 		if (!pack.sections?.includes(lesson.section)) {
 			report(`lesson ${lesson.id} is in unknown section ${lesson.section}`);

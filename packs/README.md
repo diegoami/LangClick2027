@@ -57,6 +57,12 @@ any other form that is equally right, or typing would mark it wrong. A unit whos
 its marks can't set `typing`. The manifest's `keyboard` gives rows of keys for an on-screen
 keyboard, for a learner whose own can't type the language.
 
+The manifest's optional `listen` lists sites that pronounce this language only, beside the
+app's general ones in the 🔊 menu: `id`, `name`, an https `url` with `{text}` and any of
+`{lang}`, `{langName}`, `{langname}` (the English name, in lower case) and `{to}` (the
+language of explanation), and the `kinds` of text it takes, `word` and/or `sentence`. Open
+the address for a few words in a real browser before adding it.
+
 Lessons sit under the manifest's `sections`, and each section has a title in `course.json`.
 
 Long column headers can carry soft hyphens (U+00AD) at syllable boundaries, and a
