@@ -9,6 +9,7 @@
 	import Board from './Board.svelte';
 	import CellFace from './CellFace.svelte';
 	import CellNote from './CellNote.svelte';
+	import ListenButton from './ListenButton.svelte';
 	import { t } from './language.svelte';
 
 	interface Props {
@@ -32,6 +33,9 @@
 >
 	{#snippet face(cell)}
 		<CellFace {cell} lang={pack.language} showAnswer={true} />
+	{/snippet}
+	{#snippet corner(cell)}
+		<ListenButton {pack} {cell} />
 	{/snippet}
 </Board>
 

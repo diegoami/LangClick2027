@@ -43,6 +43,7 @@
 	"quiz.seeKnown": "Подивитися, що вивчено",
 	"cell.open": "порожньо",
 	"cell.notEarned": "ще не вивчено",
+	"listen.label": "Послухати: {text}",
 	"note.cognates": "Споріднені слова",
 	"note.falseFriend": "Хибний друг",
 	"note.kind.homograph": "пишеться так само, але означає інше",

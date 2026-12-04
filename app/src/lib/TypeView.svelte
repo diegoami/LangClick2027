@@ -23,6 +23,7 @@
 	import Board from './Board.svelte';
 	import CellFace from './CellFace.svelte';
 	import CellNote from './CellNote.svelte';
+	import ListenButton from './ListenButton.svelte';
 	import { KNOWN_CLEAN_STREAK, refillHand } from './difficulty';
 	import { t } from './language.svelte';
 	import { recordAnswer, unitKnown, unitLevels } from './progress.svelte';
@@ -192,6 +193,9 @@
 >
 	{#snippet face(cell)}
 		<CellFace {cell} lang={pack.language} showAnswer={isShown(cell)} />
+	{/snippet}
+	{#snippet corner(cell)}
+		{#if isShown(cell)}<ListenButton {pack} {cell} />{/if}
 	{/snippet}
 </Board>
 

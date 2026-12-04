@@ -13,9 +13,12 @@
 		spoken: (cell: LocalCell) => string;
 		classOf?: (cell: LocalCell) => string;
 		onpick?: (cell: LocalCell) => void;
+		/** Drawn beside the cell's button, in its corner: a control of its own, such as
+		 * 🔊, which can't go inside another button. */
+		corner?: Snippet<[LocalCell]>;
 	}
 
-	let { unit, face, spoken, classOf = () => '', onpick }: Props = $props();
+	let { unit, face, spoken, classOf = () => '', onpick, corner }: Props = $props();
 
 	function labelOf(headers: Header[], id: string | undefined) {
 		return headers.find((entry) => entry.id === id)?.label ?? '';
@@ -38,6 +41,7 @@
 	>
 		{@render face(cell)}
 	</button>
+	{@render corner?.(cell)}
 {/snippet}
 
 {#if unit.layout.type === 'table'}
@@ -134,6 +138,7 @@
 	}
 
 	td {
+		position: relative;
 		padding: 0;
 	}
 
@@ -151,6 +156,7 @@
 	}
 
 	.board-grid li {
+		position: relative;
 		display: flex;
 	}
 

@@ -4,6 +4,15 @@ Each release's entry is its release notes (`docs/RELEASES.md`).
 
 ## Unreleased
 
+- 🔊 **Listen** ([#80](https://github.com/diegoami/LangClick2027/issues/80)): once an
+  answer is showing, a badge on its cell opens a menu of outside sites that pronounce
+  it, each in a new tab with the word, or the sentence with its answer filled in,
+  already entered and stress marks removed: Forvo, Wiktionary, Google Translate,
+  Microsoft Translator, Reverso Context and YouGlish for words; the three translators
+  for sentences. The Swedish pack adds Lexin. The menu
+  puts the site last chosen for a language first. Nothing is fetched or sent unless the
+  learner picks a site. The site addresses were tested as built strings only; opening
+  them in a real browser for uk, sv and ja is still to be tried.
 - A shorter landing page selects the language to learn, explanation language and
   supported comparison, then opens only that language's lesson list. The last
   target is remembered, with a link to change language or settings.

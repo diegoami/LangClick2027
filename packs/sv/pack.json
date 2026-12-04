@@ -4,12 +4,20 @@
 	"scripts": ["Latn"],
 	"licence": "CC-BY-SA-4.0",
 	"formatVersion": 3,
-	"version": "0.7.0",
+	"version": "0.7.1",
 	"comparisons": ["de", "en"],
 	"explanations": ["en"],
 	"overlays": ["de-en", "en-en"],
 	"sections": ["sounds", "basics", "themes", "level2", "level3"],
 	"keyboard": ["qwertyuiopå", "asdfghjklöä", "zxcvbnm"],
+	"listen": [
+		{
+			"id": "lexin",
+			"name": "Lexin",
+			"url": "https://lexin.nada.kth.se/lexin/#searchinfo=both,swe_swe,{text};",
+			"kinds": ["word"]
+		}
+	],
 	"lessons": [
 		{
 			"id": "l01",
